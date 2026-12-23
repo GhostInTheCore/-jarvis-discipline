@@ -7,70 +7,30 @@
 <title>J.A.R.V.I.S. — Discipline</title>
 <style>
 :root{--bg:#030b16;--panel:#071a2b;--line:#176ca8;--cyan:#42caff;--ice:#c5f1ff;--muted:#89a9bf;--text:#eaf8ff}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% 0%,#123657 0,#061426 42%,#020812 100%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#123657 0,#061426 42%,#020812 100%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
 header{padding:16px 22px;display:flex;justify-content:space-between;align-items:center;background:#020914ef;border-bottom:1px solid #14517c;position:sticky;top:0;z-index:5}
-.brand{font-size:21px;font-weight:bold;letter-spacing:.25em;color:var(--cyan)}
-.sub{font-size:9px;letter-spacing:.2em;color:var(--muted);margin-top:4px}
+.brand{font-size:21px;font-weight:bold;letter-spacing:.25em;color:var(--cyan)}.sub{font-size:9px;letter-spacing:.2em;color:var(--muted);margin-top:4px}
 .status{font-size:9px;color:#75e8c6;border:1px solid #246b71;padding:7px;letter-spacing:.1em}
-main{max-width:1100px;margin:auto;padding:20px}
-.hero{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}
-.eyebrow{font-size:9px;letter-spacing:.25em;color:var(--cyan)}
-h1{font-size:30px;letter-spacing:.15em;margin:5px 0}
-.date{font-size:11px;color:var(--muted)}
-.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
-.card{background:linear-gradient(145deg,#0a2035,#04111f);border:1px solid var(--line);padding:15px;min-width:0;box-shadow:0 0 16px #0a6aaa22}
-.card h2{font-size:11px;letter-spacing:.17em;margin:0 0 12px;color:var(--ice)}
-.wide{grid-column:1/-1}
-.metric{display:flex;gap:14px;align-items:center}
-.ring{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cyan) var(--pct,0%),#17344a 0);position:relative;flex:none}
-.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#071827}
-.ring b{position:relative;font-size:19px}
-.muted{color:var(--muted);font-size:10px}
-.stats{display:grid;gap:8px;flex:1}
-.stat{display:flex;justify-content:space-between;font-size:11px}
-.stat b{color:var(--ice)}
+main{max-width:1100px;margin:auto;padding:20px}.hero{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}
+.eyebrow{font-size:9px;letter-spacing:.25em;color:var(--cyan)}h1{font-size:30px;letter-spacing:.15em;margin:5px 0}.date{font-size:11px;color:var(--muted)}
+.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.card{background:linear-gradient(145deg,#0a2035,#04111f);border:1px solid var(--line);padding:15px;min-width:0;box-shadow:0 0 16px #0a6aaa22}.card h2{font-size:11px;letter-spacing:.17em;margin:0 0 12px;color:var(--ice)}.wide{grid-column:1/-1}
+.metric{display:flex;gap:14px;align-items:center}.ring{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cyan) var(--pct,0%),#17344a 0);position:relative;flex:none}.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#071827}.ring b{position:relative;font-size:19px}
+.muted{color:var(--muted);font-size:10px}.stats{display:grid;gap:8px;flex:1}.stat{display:flex;justify-content:space-between;font-size:11px}.stat b{color:var(--ice)}
 .nav{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;margin:0 0 13px;padding:4px 2px 9px;position:sticky;top:66px;z-index:4;background:#030d19f2;-webkit-overflow-scrolling:touch}
-button{font:inherit}
-.nav button,.btn{border:1px solid #267fb0;background:#08263d;color:#d9f4ff;padding:12px 14px;min-height:44px;font-size:10px;letter-spacing:.08em;cursor:pointer;touch-action:manipulation;flex:0 0 auto}
-.nav button.active,.btn.primary{background:#07547e;border-color:var(--cyan);box-shadow:0 0 12px #42caff35}
-.nav button:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
-.view[hidden]{display:none!important}
-.habitrow{display:grid;grid-template-columns:minmax(110px,1fr) repeat(7,25px);gap:5px;align-items:center;padding:7px 0;border-bottom:1px solid #12324b;font-size:11px}
+button{font:inherit}.nav button,.btn{border:1px solid #267fb0;background:#08263d;color:#d9f4ff;padding:12px 14px;min-height:44px;font-size:10px;letter-spacing:.08em;cursor:pointer;touch-action:manipulation;flex:0 0 auto}
+.nav button.active,.btn.primary{background:#07547e;border-color:var(--cyan);box-shadow:0 0 12px #42caff35}.nav button:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-offset:2px}
+.view[hidden]{display:none!important}.habitrow{display:grid;grid-template-columns:minmax(110px,1fr) repeat(7,25px);gap:5px;align-items:center;padding:7px 0;border-bottom:1px solid #12324b;font-size:11px}
 .dayhead{display:grid;grid-template-columns:minmax(110px,1fr) repeat(7,25px);gap:5px;color:var(--muted);font-size:9px;padding-bottom:7px}
-.tick{width:23px;height:23px;border:1px solid #39718f;border-radius:50%;background:#061421;color:transparent;padding:0}
-.tick.done{background:#087eb5;color:white;border-color:#65d9ff}
-.row{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}
-.row input,.record input{background:#020b14;border:1px solid #245574;color:white;padding:10px;min-width:0;border-radius:2px}
-.row input{flex:1;min-width:150px}
-.list{display:grid;gap:9px}
-.list label{font-size:12px;display:flex;gap:9px;align-items:center}
-.list input{accent-color:#16b9f4}
-.list .done{text-decoration:line-through;color:#7895a8}
-.records{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.record{border:1px solid #174866;background:#061522;padding:10px}
-.record small{display:block;color:var(--muted);font-size:9px}
-.record strong{display:block;color:var(--ice);margin:7px 0}
-.record input{width:100%}
-.widget-preview{max-width:390px;background:linear-gradient(145deg,#071d31,#020a14);border:1px solid #2185ba;padding:14px}
-.widgettop{display:flex;justify-content:space-between;color:var(--cyan);font-size:10px;letter-spacing:.13em}
-.widgetbody{display:flex;gap:12px;align-items:center;margin-top:12px}
-.miniRing{width:65px;height:65px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cyan) var(--pct,0%),#18354b 0);font-weight:bold;flex:none}
-.miniRing span{background:#061525;border-radius:50%;width:51px;height:51px;display:grid;place-items:center}
-.widgetlines{font-size:10px;line-height:1.8;color:#c5e8f7}
-.foot{font-size:9px;color:#66869b;margin-top:16px;letter-spacing:.1em}
-.hint{font-size:11px;color:var(--muted);line-height:1.5}
-@media(max-width:700px){
-main{padding:13px}
-.layout{grid-template-columns:1fr}
-.wide{grid-column:auto}
-.hero h1{font-size:25px}
-.hero>.muted{display:none}
-.habitrow,.dayhead{grid-template-columns:minmax(95px,1fr) repeat(7,22px);gap:3px}
-.tick{width:21px;height:21px}
-}
+.tick{width:23px;height:23px;border:1px solid #39718f;border-radius:50%;background:#061421;color:transparent;padding:0}.tick.done{background:#087eb5;color:white;border-color:#65d9ff}
+.row{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.row input,.record input{background:#020b14;border:1px solid #245574;color:white;padding:10px;min-width:0;border-radius:2px}.row input{flex:1;min-width:150px}
+.list{display:grid;gap:9px}.list label{font-size:12px;display:flex;gap:9px;align-items:center}.list input{accent-color:#16b9f4}.list .done{text-decoration:line-through;color:#7895a8}
+.records{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.record{border:1px solid #174866;background:#061522;padding:10px}.record small{display:block;color:var(--muted);font-size:9px}.record strong{display:block;color:var(--ice);margin:7px 0}.record input{width:100%}
+.widget-preview{max-width:390px;background:linear-gradient(145deg,#071d31,#020a14);border:1px solid #2185ba;padding:14px}.widgettop{display:flex;justify-content:space-between;color:var(--cyan);font-size:10px;letter-spacing:.13em}.widgetbody{display:flex;gap:12px;align-items:center;margin-top:12px}
+.miniRing{width:65px;height:65px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cyan) var(--pct,0%),#18354b 0);font-weight:bold;flex:none}.miniRing span{background:#061525;border-radius:50%;width:51px;height:51px;display:grid;place-items:center}.widgetlines{font-size:10px;line-height:1.8;color:#c5e8f7}
+.foot{font-size:9px;color:#66869b;margin-top:16px;letter-spacing:.1em}.hint{font-size:11px;color:var(--muted);line-height:1.5}
+@media(max-width:700px){main{padding:13px}.layout{grid-template-columns:1fr}.wide{grid-column:auto}.hero h1{font-size:25px}.hero>.muted{display:none}.habitrow,.dayhead{grid-template-columns:minmax(95px,1fr) repeat(7,22px);gap:3px}.tick{width:21px;height:21px}}
 
-/* Weekly performance */
+/* v0.9 weekly performance */
 .performance-top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:16px}
 .performance-score{font-size:34px;font-weight:bold;color:var(--cyan);text-shadow:0 0 14px #42caff55}
 .performance-meta{display:grid;grid-template-columns:repeat(3,minmax(90px,1fr));gap:12px}
@@ -80,9 +40,22 @@ main{padding:13px}
 .weekday{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;min-width:0}
 .weekbar-track{height:100px;width:100%;max-width:34px;background:#102b40;border:1px solid #1b4c6a;display:flex;align-items:end}
 .weekbar{width:100%;min-height:2px;background:linear-gradient(180deg,#65e1ff,#087eb5);box-shadow:0 0 10px #42caff33}
-.weekday b{font-size:10px;color:var(--ice)}
-.weekday small{font-size:9px;color:var(--muted)}
-
+.weekday b{font-size:10px;color:var(--ice)}.weekday small{font-size:9px;color:var(--muted)}
+/* Checklist-only colour correction. The Habits grid is intentionally untouched. */
+/* v0.9.3 compact side-by-side habit and checklist layout */
+.discipline-columns{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;align-items:start}
+.discipline-panel{min-width:0}
+.habitrow{grid-template-columns:minmax(90px,1fr) auto repeat(7,25px)}
+.dayhead{grid-template-columns:minmax(90px,1fr) auto repeat(7,25px)}
+.inline-actions{display:flex;gap:4px;align-items:center;justify-content:flex-end}
+.inline-actions button{border:1px solid #267fb0;background:#08263d;color:#d9f4ff;padding:5px 6px;min-height:28px;font-size:8px;letter-spacing:.03em;cursor:pointer}
+.inline-actions button.remove,.task-actions button.taskDel{border-color:#87505b;color:#ffc2cb;background:#29131b}
+#taskList{display:grid;gap:7px;background:transparent;border:0;padding:0;min-height:0}
+#taskList .task-row{display:flex;gap:7px;align-items:center;flex-wrap:nowrap;padding:9px 8px;min-width:0}
+#taskList .task-row>span.task-name{flex:1;min-width:0;overflow-wrap:anywhere}
+#taskList .task-actions{display:flex;gap:4px;margin-left:auto;flex:none}
+#taskList .task-actions button{padding:5px 6px;min-height:28px;font-size:8px!important}
+@media(max-width:760px){.discipline-columns{grid-template-columns:1fr}.habitrow,.dayhead{grid-template-columns:minmax(75px,1fr) auto repeat(7,21px);gap:3px}.habitrow .inline-actions button{padding:4px 5px;font-size:7px}.tick{width:20px;height:20px}}
 /* v0.9.2 item management controls */
 .manage-list{display:grid;gap:7px;margin-top:12px}
 .manage-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 10px;background:#061522;border:1px solid #174866;font-size:11px}
@@ -94,674 +67,188 @@ main{padding:13px}
 #taskList .task-actions .taskDel{border-color:#87505b;color:#ffc2cb!important;background:#29131b}
 #tasks .card{background:linear-gradient(145deg,#0a2035,#04111f)}
 #taskList{background:#041321;border:1px solid #174866;padding:12px;min-height:44px}
-#taskList label{color:#eaf8ff;background:#071a2b;border:1px solid #123b56;padding:10px;min-height:42px}
-#taskList label.done{color:#7895a8;background:#06111d}
+#taskList .task-row{color:#eaf8ff;background:#071a2b;border:1px solid #123b56;padding:10px;min-height:42px}
+#taskList .task-row.done{color:#7895a8;background:#06111d}
 #taskList input[type=checkbox]{accent-color:#42caff;width:18px;height:18px;flex:none}
 #taskList .taskDel{color:#83cce8!important}
 #tasks .row input{background:#020b14;color:#eaf8ff;border-color:#245574}
-@media(max-width:700px){
-.performance-top{align-items:flex-start;flex-direction:column}
-.performance-meta{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}
-.week-chart{gap:5px}
-}
+@media(max-width:700px){.performance-top{align-items:flex-start;flex-direction:column}.performance-meta{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}.week-chart{gap:5px}}
 </style>
 </head>
 <body>
-
-<header>
-<div>
-<div class="brand">J.A.R.V.I.S.</div>
-<div class="sub">PERSONAL INTELLIGENCE // DISCIPLINE</div>
-</div>
-<div class="status" id="connectionStatus">● CONNECTING TO CORE</div>
-</header>
-
+<header><div><div class="brand">J.A.R.V.I.S.</div><div class="sub">PERSONAL INTELLIGENCE // DISCIPLINE</div></div><div class="status" id="connectionStatus">● CONNECTING TO CORE</div></header>
 <main>
-<div class="hero">
-<div>
-<div class="eyebrow">DEPARTMENT 01 / VERSION 0.9.2</div>
-<h1>DISCIPLINE</h1>
-<div class="date" id="date"></div>
-</div>
-<div class="muted">FOCUS • CONSISTENCY • PROGRESS</div>
-</div>
-
+<div class="hero"><div><div class="eyebrow">DEPARTMENT 01 / VERSION 0.9.3</div><h1>DISCIPLINE</h1><div class="date" id="date"></div></div><div class="muted">FOCUS • CONSISTENCY • PROGRESS</div></div>
 <nav class="nav" aria-label="Discipline pages">
 <button type="button" class="active" data-view="overview" aria-pressed="true">OVERVIEW</button>
-<button type="button" data-view="habits" aria-pressed="false">HABITS</button>
+<button type="button" data-view="habits" aria-pressed="false">HABITS &amp; CHECKLIST</button>
 <button type="button" data-view="weeklyPerformance" aria-pressed="false">WEEKLY PERFORMANCE</button>
-<button type="button" data-view="tasks" aria-pressed="false">CHECKLIST</button>
 <button type="button" data-view="records" aria-pressed="false">RECORDS</button>
 <button type="button" data-view="widget" aria-pressed="false">CONTROL CENTRE</button>
 </nav>
-
-<section id="overview" class="view">
-<div class="layout">
-<div class="card">
-<h2>01 / THIS WEEK</h2>
-<div class="metric">
-<div class="ring" id="ring"><b id="pct">0%</b></div>
-<div class="stats">
-<div class="stat"><span>Habit check-ins</span><b id="done">0 / 0</b></div>
-<div class="stat"><span>Today's tasks</span><b id="tasksDone">0 / 0</b></div>
-<div class="stat"><span>Active habits</span><b id="habitTotal">0</b></div>
-</div>
-</div>
-</div>
-
-<div class="card">
-<h2>02 / TODAY'S FOCUS</h2>
-<div class="list" id="focusList"></div>
-</div>
-
-<div class="card wide">
-<h2>03 / QUICK HABIT STATUS</h2>
-<div id="quickHabits" class="list"></div>
-</div>
-
-<div class="card wide">
-<h2>04 / JARVIS WIDGET PREVIEW</h2>
-<div class="widget-preview">
-<div class="widgettop">
-<span>J.A.R.V.I.S. / DISCIPLINE</span>
-<span id="widgetDay"></span>
-</div>
-<div class="widgetbody">
-<div class="miniRing" id="miniRing"><span id="miniPct">0%</span></div>
-<div class="widgetlines">
-<div id="widgetHabits">0 habits completed today</div>
-<div id="widgetTasks">0 tasks completed</div>
-<div style="color:#67d5ff">CONSISTENCY IS THE ADVANTAGE</div>
-</div>
-</div>
-</div>
-<p class="hint">Preview only. This is not yet a live iPad Home Screen widget.</p>
-</div>
-</div>
-</section>
-
+<section id="overview" class="view"><div class="layout">
+<div class="card"><h2>01 / THIS WEEK</h2><div class="metric"><div class="ring" id="ring"><b id="pct">0%</b></div><div class="stats"><div class="stat"><span>Habit check-ins</span><b id="done">0 / 0</b></div><div class="stat"><span>Today's tasks</span><b id="tasksDone">0 / 0</b></div><div class="stat"><span>Active habits</span><b id="habitTotal">0</b></div></div></div></div>
+<div class="card"><h2>02 / TODAY'S FOCUS</h2><div class="list" id="focusList"></div></div>
+<div class="card wide"><h2>03 / QUICK HABIT STATUS</h2><div id="quickHabits" class="list"></div></div>
+<div class="card wide"><h2>04 / JARVIS WIDGET PREVIEW</h2><div class="widget-preview"><div class="widgettop"><span>J.A.R.V.I.S. / DISCIPLINE</span><span id="widgetDay"></span></div><div class="widgetbody"><div class="miniRing" id="miniRing"><span id="miniPct">0%</span></div><div class="widgetlines"><div id="widgetHabits">0 habits completed today</div><div id="widgetTasks">0 tasks completed</div><div style="color:#67d5ff">CONSISTENCY IS THE ADVANTAGE</div></div></div></div><p class="hint">Preview only. This is not yet a live iPad Home Screen widget.</p></div>
+</div></section>
 <section id="habits" class="view" hidden>
-<div class="card">
-<h2>HABIT TRACKER / WEEKLY LOG</h2>
-<div id="habitGrid"></div>
-
-<h2 style="margin-top:20px">MANAGE HABITS</h2>
-<div id="habitManager" class="manage-list"></div>
-
-<div class="row">
-<input id="habitInput" placeholder="Add a habit" maxlength="60">
-<button class="btn primary" id="addHabit">ADD HABIT</button>
-</div>
+<div class="discipline-columns">
+<div class="card discipline-panel"><h2>HABIT TRACKER / WEEKLY LOG</h2><div id="habitGrid"></div><div class="row"><input id="habitInput" placeholder="Add a habit" maxlength="60"><button class="btn primary" id="addHabit">ADD HABIT</button></div></div>
+<div class="card discipline-panel"><h2>DAILY CHECKLIST</h2><div id="taskList" class="list"></div><div class="row"><input id="taskInput" placeholder="Add a task" maxlength="100"><button class="btn primary" id="addTask">ADD TASK</button></div></div>
 </div>
 </section>
-
-<section id="weeklyPerformance" class="view" hidden>
-<div class="card wide">
+<section id="weeklyPerformance" class="view" hidden><div class="card wide">
 <h2>03 / WEEKLY PERFORMANCE</h2>
 <div class="performance-top">
-<div>
-<div class="performance-score" id="weekScore">0%</div>
-<div class="muted">THIS WEEK'S HABIT COMPLETION</div>
-</div>
-<div class="performance-meta">
-<div>BEST DAY <b id="bestDay">—</b></div>
-<div>CONSISTENCY STREAK <b id="streak">0 days</b></div>
-<div>LAST WEEK <b id="lastWeek">—</b></div>
-</div>
+  <div><div class="performance-score" id="weekScore">0%</div><div class="muted">THIS WEEK'S HABIT COMPLETION</div></div>
+  <div class="performance-meta"><div>BEST DAY <b id="bestDay">—</b></div><div>CONSISTENCY STREAK <b id="streak">0 days</b></div><div>LAST WEEK <b id="lastWeek">—</b></div></div>
 </div>
 <div class="week-chart" id="weekChart" aria-label="Daily habit completion Monday to Sunday"></div>
 <div class="muted" id="weekCaption">Daily completion is calculated from your active habits.</div>
-</div>
-</section>
-
-<section id="tasks" class="view" hidden>
-<div class="card">
-<h2>DAILY CHECKLIST</h2>
-<div id="taskList" class="list"></div>
-<div class="row">
-<input id="taskInput" placeholder="Add a task" maxlength="100">
-<button class="btn primary" id="addTask">ADD TASK</button>
-</div>
-</div>
-</section>
-
-<section id="records" class="view" hidden>
-<div class="card">
-<h2>PERSONAL RECORDS</h2>
-<div class="records">
+</div></div></section>
+<section id="records" class="view" hidden><div class="card"><h2>PERSONAL RECORDS</h2><div class="records">
 <label class="record"><small>BEST RUN DISTANCE</small><strong id="r0">—</strong><input id="i0" placeholder="km"></label>
 <label class="record"><small>BEST 5 KM TIME</small><strong id="r1">—</strong><input id="i1" placeholder="e.g. 24:12"></label>
 <label class="record"><small>STRENGTH RECORD</small><strong id="r2">—</strong><input id="i2" placeholder="e.g. Squat 80 kg"></label>
 <label class="record"><small>MILESTONE</small><strong id="r3">—</strong><input id="i3" placeholder="e.g. 30 workouts"></label>
-</div>
-<div class="row">
-<button class="btn primary" id="saveRecords">SAVE RECORDS</button>
-<button class="btn" id="exportBackup">EXPORT BACKUP</button>
-<button class="btn" id="importBackup">IMPORT BACKUP</button>
-<input id="backupFile" type="file" accept="application/json" hidden>
-</div>
-<p class="hint" id="backupStatus" aria-live="polite"></p>
-</div>
-</section>
-
-<section id="widget" class="view" hidden>
-<div class="card">
-<h2>JARVIS CONTROL CENTRE / WIDGET</h2>
-<div class="widget-preview">
-<div class="widgettop">
-<span>J.A.R.V.I.S. / DISCIPLINE</span>
-<span id="widgetDay2"></span>
-</div>
-<div class="widgetbody">
-<div class="miniRing" id="miniRing2"><span id="miniPct2">0%</span></div>
-<div class="widgetlines">
-<div id="widgetHabits2"></div>
-<div id="widgetTasks2"></div>
-<div style="color:#67d5ff">SYSTEMS NOMINAL</div>
-</div>
-</div>
-</div>
-<p class="hint">Export a JSON snapshot for future Widgy integration. This is a data export, not a live Widgy connection.</p>
-<div class="row">
-<button class="btn primary" id="widgetExport">EXPORT WIDGET DATA</button>
-<span class="muted" id="widgetExportStatus" aria-live="polite"></span>
-</div>
-</div>
-</section>
-
-<div class="foot">V0.9.2 • HABIT AND TASK EDITING • DEDICATED WEEKLY PERFORMANCE • CONTROL CENTRE • JARVIS CORE API</div>
+</div><div class="row"><button class="btn primary" id="saveRecords">SAVE RECORDS</button><button class="btn" id="exportBackup">EXPORT BACKUP</button><button class="btn" id="importBackup">IMPORT BACKUP</button><input id="backupFile" type="file" accept="application/json" hidden></div><p class="hint" id="backupStatus" aria-live="polite"></p></div></section>
+<section id="widget" class="view" hidden><div class="card"><h2>JARVIS CONTROL CENTRE / WIDGET</h2><div class="widget-preview"><div class="widgettop"><span>J.A.R.V.I.S. / DISCIPLINE</span><span id="widgetDay2"></span></div><div class="widgetbody"><div class="miniRing" id="miniRing2"><span id="miniPct2">0%</span></div><div class="widgetlines"><div id="widgetHabits2"></div><div id="widgetTasks2"></div><div style="color:#67d5ff">SYSTEMS NOMINAL</div></div></div></div><p class="hint">Export a JSON snapshot for future Widgy integration. This is a data export, not a live Widgy connection.</p><div class="row"><button class="btn primary" id="widgetExport">EXPORT WIDGET DATA</button><span class="muted" id="widgetExportStatus" aria-live="polite"></span></div></div></section>
+<div class="foot">V0.9.3 • INLINE HABIT AND TASK CONTROLS • DEDICATED WEEKLY PERFORMANCE • CONTROL CENTRE • JARVIS CORE API</div>
 <p class="hint" id="saveState" aria-live="polite">Connecting to JARVIS Core…</p>
 </main>
-
 <script>
 (() => {
 'use strict';
-
 // JARVIS Core is the single source of truth. No browser-local database is used.
 const JARVIS_API_BASE = 'http://jarvis-nuc.local:8000/api/v1';
 const API_STATE_URL = JARVIS_API_BASE + '/discipline/state';
-
-const today=new Date();
-today.setHours(0,0,0,0);
-
+const today=new Date(); today.setHours(0,0,0,0);
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
 const monday=plus(today,-((today.getDay()+6)%7));
 const dayLabels=['M','T','W','T','F','S','S'];
-
 const seed=()=>({habits:[],tasks:[],taskDone:{},records:['','','','']});
 const $=id=>document.getElementById(id);
-
-const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({
-'&':'&amp;',
-'<':'&lt;',
-'>':'&gt;',
-'"':'&quot;',
-"'":'&#39;'
-}[c]));
-
+const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function migrate(d){
-d=d||seed();
-d.habits=(d.habits||[]).map((h,i)=>({
-id:String(h.id??('h'+(i+1))),
-name:String(h.name||'Habit'),
-done:h.done||{}
-}));
-d.tasks=(d.tasks||[]).map((t,i)=>typeof t==='string'
-?({id:'t'+(i+1),name:t})
-:({id:String(t.id??('t'+(i+1))),name:String(t.name||'Task')}));
-d.taskDone=d.taskDone||{};
-d.records=Array.isArray(d.records)?d.records:['','','',''];
-return d;
+  d=d||seed();
+  d.habits=(d.habits||[]).map((h,i)=>({id:String(h.id??('h'+(i+1))),name:String(h.name||'Habit'),done:h.done||{}}));
+  d.tasks=(d.tasks||[]).map((t,i)=>typeof t==='string'?({id:'t'+(i+1),name:t}):({id:String(t.id??('t'+(i+1))),name:String(t.name||'Task')}));
+  d.taskDone=d.taskDone||{}; d.records=Array.isArray(d.records)?d.records:['','','',''];
+  return d;
 }
-
 let data=seed();
 let coreConnected=false;
-
 async function connectCore(){
-try{
-const response=await fetch(API_STATE_URL,{headers:{'Accept':'application/json'}});
-if(!response.ok) throw new Error('HTTP '+response.status);
-
-const payload=await response.json();
-data=migrate(payload.data||payload);
-coreConnected=true;
-
-$('connectionStatus').textContent='● CORE CONNECTED';
-$('saveState').textContent='Connected to JARVIS Core. Central database active.';
-render();
-
-}catch(error){
-coreConnected=false;
-$('connectionStatus').textContent='● CORE OFFLINE';
-$('saveState').textContent='JARVIS Core is not reachable. Your data is not being saved on this device. Start/configure the NUC API to use Discipline.';
-console.warn('JARVIS Core connection failed:',error);
-render();
+  try{
+    const response=await fetch(API_STATE_URL,{headers:{'Accept':'application/json'}});
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    const payload=await response.json();
+    data=migrate(payload.data||payload);
+    coreConnected=true;
+    $('connectionStatus').textContent='● CORE CONNECTED';
+    $('saveState').textContent='Connected to JARVIS Core. Central database active.';
+    render();
+  }catch(error){
+    coreConnected=false;
+    $('connectionStatus').textContent='● CORE OFFLINE';
+    $('saveState').textContent='JARVIS Core is not reachable. Your data is not being saved on this device. Start/configure the NUC API to use Discipline.';
+    console.warn('JARVIS Core connection failed:',error);
+    render();
+  }
 }
-}
-
 async function persist(){
-if(!coreConnected){
-$('saveState').textContent='Not saved: JARVIS Core is offline. No local copy is created.';
-return false;
+  if(!coreConnected){$('saveState').textContent='Not saved: JARVIS Core is offline. No local copy is created.';return false;}
+  try{
+    const response=await fetch(API_STATE_URL,{method:'PUT',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({data})});
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    $('saveState').textContent='Saved to the central JARVIS database.';
+    return true;
+  }catch(error){
+    coreConnected=false;
+    $('connectionStatus').textContent='● CORE CONNECTION LOST';
+    $('saveState').textContent='Connection lost. Changes are currently only in memory; reconnect before leaving this page.';
+    console.error('JARVIS Core save failed:',error);
+    return false;
+  }
 }
-
-try{
-const response=await fetch(API_STATE_URL,{
-method:'PUT',
-headers:{
-'Content-Type':'application/json',
-'Accept':'application/json'
-},
-body:JSON.stringify({data})
-});
-
-if(!response.ok) throw new Error('HTTP '+response.status);
-
-$('saveState').textContent='Saved to the central JARVIS database.';
-return true;
-
-}catch(error){
-coreConnected=false;
-$('connectionStatus').textContent='● CORE CONNECTION LOST';
-$('saveState').textContent='Connection lost. Changes are currently only in memory; reconnect before leaving this page.';
-console.error('JARVIS Core save failed:',error);
-return false;
-}
-}
-
 function downloadJSON(obj,filename){
-const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;
-a.download=filename;
-document.body.appendChild(a);
-a.click();
-a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),1500);
+  const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
-
 function setPage(name){
-const allowed=['overview','habits','weeklyPerformance','tasks','records','widget'];
-if(!allowed.includes(name))return;
-
-allowed.forEach(id=>{$(id).hidden=id!==name;});
-
-document.querySelectorAll('[data-view]').forEach(b=>{
-const active=b.dataset.view===name;
-b.classList.toggle('active',active);
-b.setAttribute('aria-pressed',String(active));
-});
-
-window.scrollTo({top:0,behavior:'instant'});
+  const allowed=['overview','habits','weeklyPerformance','records','widget'];if(!allowed.includes(name))return;
+  allowed.forEach(id=>{$(id).hidden=id!==name;});
+  document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  window.scrollTo({top:0,behavior:'instant'});
 }
-
 function render(){
-const todayKey=key(today);
-let weeklyDone=0;
-const weeklyTotal=data.habits.length*7;
-
-const header='<div class="dayhead"><div>HABIT</div>'+
-dayLabels.map((d,i)=>`<div style="text-align:center">${d}<br>${plus(monday,i).getDate()}</div>`).join('')+
-'</div>';
-
-let rows='';
-
-data.habits.forEach(h=>{
-rows+=`<div class="habitrow"><div>${escapeHTML(h.name)}</div>`+
-dayLabels.map((_,i)=>{
-const dateKey=key(plus(monday,i));
-const done=!!h.done[dateKey];
-if(done)weeklyDone++;
-return `<button type="button" class="tick ${done?'done':''}" data-habit="${escapeHTML(h.id)}" data-date="${dateKey}" aria-label="${escapeHTML(h.name)} ${dateKey} ${done?'completed':'not completed'}">${done?'✓':'·'}</button>`;
-}).join('')+'</div>';
-});
-
-$('habitGrid').innerHTML=header+rows;
-
-// Management controls live below the original habit grid so its design remains unchanged.
-$('habitManager').innerHTML=data.habits.map(h=>`
-<div class="manage-row">
-<span>${escapeHTML(h.name)}</span>
-<div class="manage-actions">
-<button type="button" class="action-btn" data-habit-edit="${escapeHTML(h.id)}">EDIT</button>
-<button type="button" class="action-btn remove" data-habit-delete="${escapeHTML(h.id)}">REMOVE</button>
-</div>
-</div>
-`).join('')||'<span class="muted">No habits to manage yet.</span>';
-
-// Habit completion buttons
-document.querySelectorAll('[data-habit]').forEach(b=>{
-b.addEventListener('click',()=>{
-const h=data.habits.find(x=>x.id===b.dataset.habit);
-if(!h)return;
-h.done[b.dataset.date]=!h.done[b.dataset.date];
-persist();
-render();
-});
-});
-
-// Edit habit
-document.querySelectorAll('[data-habit-edit]').forEach(b=>{
-b.addEventListener('click',()=>{
-const h=data.habits.find(x=>x.id===b.dataset.habitEdit);
-if(!h)return;
-
-const name=prompt('Edit habit name:',h.name);
-if(name===null)return;
-
-const clean=name.trim();
-if(!clean){
-alert('A habit name cannot be empty.');
-return;
+  const todayKey=key(today);let weeklyDone=0;const weeklyTotal=data.habits.length*7;
+  const header='<div class="dayhead"><div>HABIT</div><div></div>'+dayLabels.map((d,i)=>`<div style="text-align:center">${d}<br>${plus(monday,i).getDate()}</div>`).join('')+'</div>';
+  let rows='';
+  data.habits.forEach(h=>{
+    rows+=`<div class="habitrow"><div>${escapeHTML(h.name)}</div><div class="inline-actions"><button type="button" data-habit-edit="${escapeHTML(h.id)}">EDIT</button><button type="button" class="remove" data-habit-delete="${escapeHTML(h.id)}">REMOVE</button></div>`+dayLabels.map((_,i)=>{const dateKey=key(plus(monday,i));const done=!!h.done[dateKey];if(done)weeklyDone++;return `<button type="button" class="tick ${done?'done':''}" data-habit="${escapeHTML(h.id)}" data-date="${dateKey}" aria-label="${escapeHTML(h.name)} ${dateKey} ${done?'completed':'not completed'}">${done?'✓':'·'}</button>`;}).join('')+'</div>';
+  });
+  $('habitGrid').innerHTML=header+rows;
+  document.querySelectorAll('[data-habit]').forEach(b=>b.addEventListener('click',()=>{const h=data.habits.find(x=>x.id===b.dataset.habit);if(!h)return;h.done[b.dataset.date]=!h.done[b.dataset.date];persist();render();}));
+  document.querySelectorAll('[data-habit-edit]').forEach(b=>b.addEventListener('click',()=>{const h=data.habits.find(x=>x.id===b.dataset.habitEdit);if(!h)return;const name=prompt('Edit habit name:',h.name);if(name===null)return;const clean=name.trim();if(!clean){alert('A habit name cannot be empty.');return;}h.name=clean;persist();render();}));
+  document.querySelectorAll('[data-habit-delete]').forEach(b=>b.addEventListener('click',()=>{const h=data.habits.find(x=>x.id===b.dataset.habitDelete);if(!h)return;if(!confirm(`Remove the habit “${h.name}” and its completion history?`))return;data.habits=data.habits.filter(x=>x.id!==h.id);persist();render();}));
+  const completedToday=data.habits.filter(h=>!!h.done[todayKey]).length;
+  const completedTasks=data.tasks.filter(t=>!!data.taskDone[todayKey+'_'+t.id]).length;
+  const pct=weeklyTotal?Math.round(weeklyDone/weeklyTotal*100):0;
+  // Daily completion, best day, previous week comparison and an 80% consistency streak.
+  const dailyRates=Array.from({length:7},(_,i)=>{
+    const date=plus(monday,i),dateKey=key(date);
+    const count=data.habits.filter(h=>!!h.done[dateKey]).length;
+    return {date,label:dayLabels[i],count,pct:data.habits.length?Math.round(count/data.habits.length*100):0};
+  });
+  const best=dailyRates.reduce((a,b)=>b.pct>a.pct?b:a,{pct:-1});
+  $('weekScore').textContent=pct+'%';
+  $('bestDay').textContent=data.habits.length?`${best.date.toLocaleDateString(undefined,{weekday:'short'})} · ${best.pct}%`:'—';
+  let streak=0, cursor=new Date(today);
+  while(data.habits.length){
+    const count=data.habits.filter(h=>!!h.done[key(cursor)]).length;
+    if(Math.round(count/data.habits.length*100)<80)break;
+    streak++;cursor=plus(cursor,-1);
+  }
+  $('streak').textContent=streak+' days';
+  const lastMonday=plus(monday,-7),lastDates=Array.from({length:7},(_,i)=>key(plus(lastMonday,i)));
+  const lastDone=data.habits.reduce((sum,h)=>sum+lastDates.filter(k=>!!h.done[k]).length,0);
+  const lastTotal=data.habits.length*7;
+  const lastPct=lastTotal?Math.round(lastDone/lastTotal*100):0;
+  $('lastWeek').textContent=lastTotal?lastPct+'%':'No data';
+  $('weekCaption').textContent=data.habits.length?'A day counts towards your streak when at least 80% of active habits are completed.':'Add habits to start measuring weekly performance.';
+  $('weekChart').innerHTML=dailyRates.map(d=>`<div class="weekday"><div class="weekbar-track"><div class="weekbar" style="height:${d.pct}%"></div></div><b>${d.pct}%</b><small>${d.label}</small></div>`).join('');
+  $('pct').textContent=pct+'%';$('ring').style.setProperty('--pct',pct+'%');
+  $('done').textContent=`${weeklyDone} / ${weeklyTotal}`;$('tasksDone').textContent=`${completedTasks} / ${data.tasks.length}`;$('habitTotal').textContent=data.habits.length;
+  $('focusList').innerHTML=data.tasks.slice(0,4).map(t=>`<div>${data.taskDone[todayKey+'_'+t.id]?'✓':'○'} ${escapeHTML(t.name)}</div>`).join('')||'<span class="muted">No tasks yet.</span>';
+  $('quickHabits').innerHTML=data.habits.map(h=>`<div>${h.done[todayKey]?'✓':'○'} ${escapeHTML(h.name)}</div>`).join('')||'<span class="muted">No habits yet.</span>';
+  $('taskList').innerHTML=data.tasks.map(t=>`<div class="task-row ${data.taskDone[todayKey+'_'+t.id]?'done':''}"><input type="checkbox" data-task="${escapeHTML(t.id)}" ${data.taskDone[todayKey+'_'+t.id]?'checked':''}><span class="task-name">${escapeHTML(t.name)}</span><span class="task-actions"><button type="button" data-task-edit="${escapeHTML(t.id)}">EDIT</button><button type="button" class="taskDel" data-delete="${escapeHTML(t.id)}">REMOVE</button></span></div>`).join('')||'<span class="muted">No tasks yet.</span>';
+  document.querySelectorAll('[data-task]').forEach(b=>b.addEventListener('change',()=>{data.taskDone[todayKey+'_'+b.dataset.task]=b.checked;persist();render();}));
+  document.querySelectorAll('[data-task-edit]').forEach(b=>b.addEventListener('click',()=>{const t=data.tasks.find(x=>x.id===b.dataset.taskEdit);if(!t)return;const name=prompt('Edit task:',t.name);if(name===null)return;const clean=name.trim();if(!clean){alert('A task cannot have an empty name.');return;}t.name=clean;persist();render();}));
+  document.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{const t=data.tasks.find(x=>x.id===b.dataset.delete);if(!t)return;if(!confirm(`Remove the task “${t.name}”? Its completion history will also be removed.`))return;data.tasks=data.tasks.filter(x=>x.id!==t.id);Object.keys(data.taskDone).forEach(k=>{if(k.endsWith('_'+t.id))delete data.taskDone[k];});persist();render();}));
+  const dailyPct=data.habits.length?Math.round(completedToday/data.habits.length*100):0;
+  ['miniPct','miniPct2'].forEach(id=>$(id).textContent=dailyPct+'%');
+  ['miniRing','miniRing2'].forEach(id=>$(id).style.setProperty('--pct',dailyPct+'%'));
+  ['widgetHabits','widgetHabits2'].forEach(id=>$(id).textContent=`${completedToday} of ${data.habits.length} habits completed today`);
+  ['widgetTasks','widgetTasks2'].forEach(id=>$(id).textContent=`${completedTasks} of ${data.tasks.length} tasks completed`);
+  ['widgetDay','widgetDay2'].forEach(id=>$(id).textContent=today.toLocaleDateString(undefined,{weekday:'short'}));
+  data.records.forEach((v,i)=>{$('i'+i).value=v;$('r'+i).textContent=v||'—';});
 }
-
-h.name=clean;
-persist();
-render();
-});
-});
-
-// Remove habit
-document.querySelectorAll('[data-habit-delete]').forEach(b=>{
-b.addEventListener('click',()=>{
-const h=data.habits.find(x=>x.id===b.dataset.habitDelete);
-if(!h)return;
-
-if(!confirm(`Remove the habit “${h.name}” and its completion history?`))return;
-
-data.habits=data.habits.filter(x=>x.id!==h.id);
-persist();
-render();
-});
-});
-
-const completedToday=data.habits.filter(h=>!!h.done[todayKey]).length;
-const completedTasks=data.tasks.filter(t=>!!data.taskDone[todayKey+'_'+t.id]).length;
-const pct=weeklyTotal?Math.round(weeklyDone/weeklyTotal*100):0;
-
-// Daily completion, best day, previous week comparison and an 80% consistency streak.
-const dailyRates=Array.from({length:7},(_,i)=>{
-const date=plus(monday,i);
-const dateKey=key(date);
-const count=data.habits.filter(h=>!!h.done[dateKey]).length;
-
-return {
-date,
-label:dayLabels[i],
-count,
-pct:data.habits.length?Math.round(count/data.habits.length*100):0
-};
-});
-
-const best=dailyRates.reduce((a,b)=>b.pct>a.pct?b:a,{pct:-1});
-
-$('weekScore').textContent=pct+'%';
-$('bestDay').textContent=data.habits.length
-?`${best.date.toLocaleDateString(undefined,{weekday:'short'})} · ${best.pct}%`
-:'—';
-
-let streak=0;
-let cursor=new Date(today);
-
-while(data.habits.length){
-const count=data.habits.filter(h=>!!h.done[key(cursor)]).length;
-if(Math.round(count/data.habits.length*100)<80)break;
-streak++;
-cursor=plus(cursor,-1);
-}
-
-$('streak').textContent=streak+' days';
-
-const lastMonday=plus(monday,-7);
-const lastDates=Array.from({length:7},(_,i)=>key(plus(lastMonday,i)));
-
-const lastDone=data.habits.reduce(
-(sum,h)=>sum+lastDates.filter(k=>!!h.done[k]).length,0
-);
-
-const lastTotal=data.habits.length*7;
-const lastPct=lastTotal?Math.round(lastDone/lastTotal*100):0;
-
-$('lastWeek').textContent=lastTotal?lastPct+'%':'No data';
-
-$('weekCaption').textContent=data.habits.length
-?'A day counts towards your streak when at least 80% of active habits are completed.'
-:'Add habits to start measuring weekly performance.';
-
-$('weekChart').innerHTML=dailyRates.map(d=>`
-<div class="weekday">
-<div class="weekbar-track">
-<div class="weekbar" style="height:${d.pct}%"></div>
-</div>
-<b>${d.pct}%</b>
-<small>${d.label}</small>
-</div>
-`).join('');
-
-$('pct').textContent=pct+'%';
-$('ring').style.setProperty('--pct',pct+'%');
-
-$('done').textContent=`${weeklyDone} / ${weeklyTotal}`;
-$('tasksDone').textContent=`${completedTasks} / ${data.tasks.length}`;
-$('habitTotal').textContent=data.habits.length;
-
-$('focusList').innerHTML=data.tasks.slice(0,4).map(t=>
-`<div>${data.taskDone[todayKey+'_'+t.id]?'✓':'○'} ${escapeHTML(t.name)}</div>`
-).join('')||'<span class="muted">No tasks yet.</span>';
-
-$('quickHabits').innerHTML=data.habits.map(h=>
-`<div>${h.done[todayKey]?'✓':'○'} ${escapeHTML(h.name)}</div>`
-).join('')||'<span class="muted">No habits yet.</span>';
-
-// Checklist with edit and remove controls
-$('taskList').innerHTML=data.tasks.map(t=>`
-<label class="${data.taskDone[todayKey+'_'+t.id]?'done':''}">
-<input type="checkbox" data-task="${escapeHTML(t.id)}" ${data.taskDone[todayKey+'_'+t.id]?'checked':''}>
-${escapeHTML(t.name)}
-<span class="task-actions">
-<button type="button" data-task-edit="${escapeHTML(t.id)}">EDIT</button>
-<button type="button" class="taskDel" data-delete="${escapeHTML(t.id)}">REMOVE</button>
-</span>
-</label>
-`).join('')||'<span class="muted">No tasks yet.</span>';
-
-// Checklist completion
-document.querySelectorAll('[data-task]').forEach(b=>{
-b.addEventListener('change',()=>{
-data.taskDone[todayKey+'_'+b.dataset.task]=b.checked;
-persist();
-render();
-});
-});
-
-// Edit task
-document.querySelectorAll('[data-task-edit]').forEach(b=>{
-b.addEventListener('click',()=>{
-const t=data.tasks.find(x=>x.id===b.dataset.taskEdit);
-if(!t)return;
-
-const name=prompt('Edit task:',t.name);
-if(name===null)return;
-
-const clean=name.trim();
-if(!clean){
-alert('A task cannot have an empty name.');
-return;
-}
-
-t.name=clean;
-persist();
-render();
-});
-});
-
-// Remove task
-document.querySelectorAll('[data-delete]').forEach(b=>{
-b.addEventListener('click',()=>{
-const t=data.tasks.find(x=>x.id===b.dataset.delete);
-if(!t)return;
-
-if(!confirm(`Remove the task “${t.name}”? Its completion history will also be removed.`))return;
-
-data.tasks=data.tasks.filter(x=>x.id!==t.id);
-
-Object.keys(data.taskDone).forEach(k=>{
-if(k.endsWith('_'+t.id))delete data.taskDone[k];
-});
-
-persist();
-render();
-});
-});
-
-const dailyPct=data.habits.length
-?Math.round(completedToday/data.habits.length*100)
-:0;
-
-['miniPct','miniPct2'].forEach(id=>$(id).textContent=dailyPct+'%');
-['miniRing','miniRing2'].forEach(id=>$(id).style.setProperty('--pct',dailyPct+'%'));
-
-['widgetHabits','widgetHabits2'].forEach(id=>
-$(id).textContent=`${completedToday} of ${data.habits.length} habits completed today`
-);
-
-['widgetTasks','widgetTasks2'].forEach(id=>
-$(id).textContent=`${completedTasks} of ${data.tasks.length} tasks completed`
-);
-
-['widgetDay','widgetDay2'].forEach(id=>
-$(id).textContent=today.toLocaleDateString(undefined,{weekday:'short'})
-);
-
-data.records.forEach((v,i)=>{
-$('i'+i).value=v;
-$('r'+i).textContent=v||'—';
-});
-}
-
-// Navigation
-document.querySelectorAll('[data-view]').forEach(b=>{
-b.addEventListener('click',()=>setPage(b.dataset.view));
-});
-
-// Add habit
-$('addHabit').addEventListener('click',()=>{
-const input=$('habitInput');
-const v=input.value.trim();
-if(!v)return;
-
-data.habits.push({id:'h'+Date.now(),name:v,done:{}});
-input.value='';
-persist();
-render();
-});
-
-$('habitInput').addEventListener('keydown',e=>{
-if(e.key==='Enter'){
-e.preventDefault();
-$('addHabit').click();
-}
-});
-
-// Add task
-$('addTask').addEventListener('click',()=>{
-const input=$('taskInput');
-const v=input.value.trim();
-if(!v)return;
-
-data.tasks.push({id:'t'+Date.now(),name:v});
-input.value='';
-persist();
-render();
-});
-
-$('taskInput').addEventListener('keydown',e=>{
-if(e.key==='Enter'){
-e.preventDefault();
-$('addTask').click();
-}
-});
-
-// Personal records
-$('saveRecords').addEventListener('click',()=>{
-data.records=[0,1,2,3].map(i=>$('i'+i).value.trim());
-persist();
-render();
-$('backupStatus').textContent='Records saved.';
-});
-
-// Export backup
-$('exportBackup').addEventListener('click',()=>{
-downloadJSON(
-{format:'jarvis-discipline-backup',version:9,data},
-'JARVIS-Discipline-Backup.json'
-);
-});
-
-// Import backup
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.view)));
+$('addHabit').addEventListener('click',()=>{const input=$('habitInput'),v=input.value.trim();if(!v)return;data.habits.push({id:'h'+Date.now(),name:v,done:{}});input.value='';persist();render();});
+$('habitInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addHabit').click();}});
+$('addTask').addEventListener('click',()=>{const input=$('taskInput'),v=input.value.trim();if(!v)return;data.tasks.push({id:'t'+Date.now(),name:v});input.value='';persist();render();});
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addTask').click();}});
+$('saveRecords').addEventListener('click',()=>{data.records=[0,1,2,3].map(i=>$('i'+i).value.trim());persist();render();$('backupStatus').textContent='Records saved.';});
+$('exportBackup').addEventListener('click',()=>downloadJSON({format:'jarvis-discipline-backup',version:9,data},'JARVIS-Discipline-Backup.json'));
 $('importBackup').addEventListener('click',()=>$('backupFile').click());
-
-$('backupFile').addEventListener('change',async e=>{
-const f=e.target.files[0];
-if(!f)return;
-
-try{
-const parsed=JSON.parse(await f.text());
-const candidate=parsed.data||parsed;
-
-if(!Array.isArray(candidate.habits)||!Array.isArray(candidate.tasks))
-throw new Error('Invalid backup');
-
-data=migrate(candidate);
-render();
-persist();
-
-$('backupStatus').textContent='Backup loaded into this session. It will be stored centrally only when JARVIS Core is connected.';
-
-}catch(err){
-$('backupStatus').textContent='That file is not a valid JARVIS backup.';
-}
-
-e.target.value='';
-});
-
-// Widget data export
-$('widgetExport').addEventListener('click',()=>{
-const todayKey=key(today);
-const completed=data.habits.filter(h=>h.done[todayKey]).length;
-const tasksDone=data.tasks.filter(t=>data.taskDone[todayKey+'_'+t.id]).length;
-
-downloadJSON({
-app:'J.A.R.V.I.S. Discipline',
-version:'0.9',
-date:todayKey,
-habitsCompleted:completed,
-habitTotal:data.habits.length,
-tasksCompleted:tasksDone,
-taskTotal:data.tasks.length,
-completionRate:data.habits.length
-?Math.round(completed/data.habits.length*100):0,
-habits:data.habits.map(h=>({
-name:h.name,
-completed:!!h.done[todayKey]
-}))
-},'JARVIS-Widget-Feed.json');
-
-$('widgetExportStatus').textContent='Widget snapshot exported.';
-});
-
-$('date').textContent=today.toLocaleDateString(undefined,{
-weekday:'long',
-year:'numeric',
-month:'long',
-day:'numeric'
-});
-
+$('backupFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());const candidate=parsed.data||parsed;if(!Array.isArray(candidate.habits)||!Array.isArray(candidate.tasks))throw new Error('Invalid backup');data=migrate(candidate);render();persist();$('backupStatus').textContent='Backup loaded into this session. It will be stored centrally only when JARVIS Core is connected.';}catch(err){$('backupStatus').textContent='That file is not a valid JARVIS backup.';}e.target.value='';});
+$('widgetExport').addEventListener('click',()=>{const todayKey=key(today),completed=data.habits.filter(h=>h.done[todayKey]).length,tasksDone=data.tasks.filter(t=>data.taskDone[todayKey+'_'+t.id]).length;downloadJSON({app:'J.A.R.V.I.S. Discipline',version:'0.9',date:todayKey,habitsCompleted:completed,habitTotal:data.habits.length,tasksCompleted:tasksDone,taskTotal:data.tasks.length,completionRate:data.habits.length?Math.round(completed/data.habits.length*100):0,habits:data.habits.map(h=>({name:h.name,completed:!!h.done[todayKey]}))},'JARVIS-Widget-Feed.json');$('widgetExportStatus').textContent='Widget snapshot exported.';});
+$('date').textContent=today.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
 setPage('overview');
 connectCore();
-
 })();
 </script>
 </body>
