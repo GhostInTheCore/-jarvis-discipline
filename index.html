@@ -34,7 +34,7 @@ button{font:inherit}.nav button,.btn{border:1px solid #267fb0;background:#08263d
 <body>
 <header><div><div class="brand">J.A.R.V.I.S.</div><div class="sub">PERSONAL INTELLIGENCE // DISCIPLINE</div></div><div class="status">● SYSTEM READY</div></header>
 <main>
-<div class="hero"><div><div class="eyebrow">DEPARTMENT 01 / VERSION 0.8</div><h1>DISCIPLINE</h1><div class="date" id="date"></div></div><div class="muted">FOCUS • CONSISTENCY • PROGRESS</div></div>
+<div class="hero"><div><div class="eyebrow">DEPARTMENT 01 / VERSION 0.8.1</div><h1>DISCIPLINE</h1><div class="date" id="date"></div></div><div class="muted">FOCUS • CONSISTENCY • PROGRESS</div></div>
 <nav class="nav" aria-label="Discipline pages">
 <button type="button" class="active" data-view="overview" aria-pressed="true">OVERVIEW</button>
 <button type="button" data-view="habits" aria-pressed="false">HABITS</button>
@@ -57,7 +57,8 @@ button{font:inherit}.nav button,.btn{border:1px solid #267fb0;background:#08263d
 <label class="record"><small>MILESTONE</small><strong id="r3">—</strong><input id="i3" placeholder="e.g. 30 workouts"></label>
 </div><div class="row"><button class="btn primary" id="saveRecords">SAVE RECORDS</button><button class="btn" id="exportBackup">EXPORT BACKUP</button><button class="btn" id="importBackup">IMPORT BACKUP</button><input id="backupFile" type="file" accept="application/json" hidden></div><p class="hint" id="backupStatus" aria-live="polite"></p></div></section>
 <section id="widget" class="view" hidden><div class="card"><h2>WIDGY / COMPACT HOME SCREEN DESIGN</h2><div class="widget-preview"><div class="widgettop"><span>J.A.R.V.I.S. / DISCIPLINE</span><span id="widgetDay2"></span></div><div class="widgetbody"><div class="miniRing" id="miniRing2"><span id="miniPct2">0%</span></div><div class="widgetlines"><div id="widgetHabits2"></div><div id="widgetTasks2"></div><div style="color:#67d5ff">SYSTEMS NOMINAL</div></div></div></div><p class="hint">Export a JSON snapshot for future Widgy integration. This is a data export, not a live Widgy connection.</p><div class="row"><button class="btn primary" id="widgetExport">EXPORT WIDGET DATA</button><span class="muted" id="widgetExportStatus" aria-live="polite"></span></div></div></section>
-<div class="foot">V0.8 • MOBILE-FRIENDLY NAVIGATION • LOCAL DATA • BACKUP / RESTORE</div>
+<div class="foot">V0.8.1 • MOBILE-FRIENDLY NAVIGATION • LOCAL DATA • BACKUP / RESTORE</div>
+<p class="hint" id="saveState" aria-live="polite">Local storage active</p>
 </main>
 <script>
 (() => {
@@ -88,7 +89,7 @@ function load(){
   return seed();
 }
 let data=load();
-function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));$('saveState').textContent='Saved on this device';}catch(e){$('saveState').textContent='Storage unavailable — export a backup';}}
+function persist(){const status=$('saveState');try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));if(status)status.textContent='Saved on this device';return true;}catch(e){if(status)status.textContent='Storage unavailable — export a backup';console.error('JARVIS save failed',e);return false;}}
 function downloadJSON(obj,filename){
   const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
@@ -128,9 +129,9 @@ function render(){
 }
 document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.view)));
 $('addHabit').addEventListener('click',()=>{const input=$('habitInput'),v=input.value.trim();if(!v)return;data.habits.push({id:'h'+Date.now(),name:v,done:{}});input.value='';persist();render();});
-$('habitInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addHabit').click();});
+$('habitInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addHabit').click();}});
 $('addTask').addEventListener('click',()=>{const input=$('taskInput'),v=input.value.trim();if(!v)return;data.tasks.push({id:'t'+Date.now(),name:v});input.value='';persist();render();});
-$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click();});
+$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addTask').click();}});
 $('saveRecords').addEventListener('click',()=>{data.records=[0,1,2,3].map(i=>$('i'+i).value.trim());persist();render();$('backupStatus').textContent='Records saved.';});
 $('exportBackup').addEventListener('click',()=>downloadJSON({format:'jarvis-discipline-backup',version:8,data},'JARVIS-Discipline-Backup.json'));
 $('importBackup').addEventListener('click',()=>$('backupFile').click());
