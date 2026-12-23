@@ -29,18 +29,41 @@ button{font:inherit}.nav button,.btn{border:1px solid #267fb0;background:#08263d
 .miniRing{width:65px;height:65px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--cyan) var(--pct,0%),#18354b 0);font-weight:bold;flex:none}.miniRing span{background:#061525;border-radius:50%;width:51px;height:51px;display:grid;place-items:center}.widgetlines{font-size:10px;line-height:1.8;color:#c5e8f7}
 .foot{font-size:9px;color:#66869b;margin-top:16px;letter-spacing:.1em}.hint{font-size:11px;color:var(--muted);line-height:1.5}
 @media(max-width:700px){main{padding:13px}.layout{grid-template-columns:1fr}.wide{grid-column:auto}.hero h1{font-size:25px}.hero>.muted{display:none}.habitrow,.dayhead{grid-template-columns:minmax(95px,1fr) repeat(7,22px);gap:3px}.tick{width:21px;height:21px}}
+
+/* v0.9 weekly performance */
+.performance-top{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:16px}
+.performance-score{font-size:34px;font-weight:bold;color:var(--cyan);text-shadow:0 0 14px #42caff55}
+.performance-meta{display:grid;grid-template-columns:repeat(3,minmax(90px,1fr));gap:12px}
+.performance-meta div{font-size:9px;color:var(--muted);letter-spacing:.1em}
+.performance-meta b{display:block;color:var(--ice);font-size:13px;margin-top:5px}
+.week-chart{height:142px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;padding:8px 2px 0}
+.weekday{height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:6px;min-width:0}
+.weekbar-track{height:100px;width:100%;max-width:34px;background:#102b40;border:1px solid #1b4c6a;display:flex;align-items:end}
+.weekbar{width:100%;min-height:2px;background:linear-gradient(180deg,#65e1ff,#087eb5);box-shadow:0 0 10px #42caff33}
+.weekday b{font-size:10px;color:var(--ice)}.weekday small{font-size:9px;color:var(--muted)}
+/* Checklist-only colour correction. The Habits grid is intentionally untouched. */
+#tasks .card{background:linear-gradient(145deg,#0a2035,#04111f)}
+#taskList{background:#041321;border:1px solid #174866;padding:12px;min-height:44px}
+#taskList label{color:#eaf8ff;background:#071a2b;border:1px solid #123b56;padding:10px;min-height:42px}
+#taskList label.done{color:#7895a8;background:#06111d}
+#taskList input[type=checkbox]{accent-color:#42caff;width:18px;height:18px;flex:none}
+#taskList .taskDel{color:#83cce8!important}
+#tasks .row input{background:#020b14;color:#eaf8ff;border-color:#245574}
+@media(max-width:700px){.performance-top{align-items:flex-start;flex-direction:column}.performance-meta{width:100%;grid-template-columns:repeat(3,minmax(0,1fr))}.week-chart{gap:5px}}
+
 </style>
 </head>
 <body>
-<header><div><div class="brand">J.A.R.V.I.S.</div><div class="sub">PERSONAL INTELLIGENCE // DISCIPLINE</div></div><div class="status">● SYSTEM READY</div></header>
+<header><div><div class="brand">J.A.R.V.I.S.</div><div class="sub">PERSONAL INTELLIGENCE // DISCIPLINE</div></div><div class="status" id="connectionStatus">● CONNECTING TO CORE</div></header>
 <main>
-<div class="hero"><div><div class="eyebrow">DEPARTMENT 01 / VERSION 0.8.1</div><h1>DISCIPLINE</h1><div class="date" id="date"></div></div><div class="muted">FOCUS • CONSISTENCY • PROGRESS</div></div>
+<div class="hero"><div><div class="eyebrow">DEPARTMENT 01 / VERSION 0.9</div><h1>DISCIPLINE</h1><div class="date" id="date"></div></div><div class="muted">FOCUS • CONSISTENCY • PROGRESS</div></div>
 <nav class="nav" aria-label="Discipline pages">
 <button type="button" class="active" data-view="overview" aria-pressed="true">OVERVIEW</button>
 <button type="button" data-view="habits" aria-pressed="false">HABITS</button>
+<button type="button" data-view="weeklyPerformance" aria-pressed="false">WEEKLY PERFORMANCE</button>
 <button type="button" data-view="tasks" aria-pressed="false">CHECKLIST</button>
 <button type="button" data-view="records" aria-pressed="false">RECORDS</button>
-<button type="button" data-view="widget" aria-pressed="false">WIDGET</button>
+<button type="button" data-view="widget" aria-pressed="false">CONTROL CENTRE</button>
 </nav>
 <section id="overview" class="view"><div class="layout">
 <div class="card"><h2>01 / THIS WEEK</h2><div class="metric"><div class="ring" id="ring"><b id="pct">0%</b></div><div class="stats"><div class="stat"><span>Habit check-ins</span><b id="done">0 / 0</b></div><div class="stat"><span>Today's tasks</span><b id="tasksDone">0 / 0</b></div><div class="stat"><span>Active habits</span><b id="habitTotal">0</b></div></div></div></div>
@@ -49,6 +72,15 @@ button{font:inherit}.nav button,.btn{border:1px solid #267fb0;background:#08263d
 <div class="card wide"><h2>04 / JARVIS WIDGET PREVIEW</h2><div class="widget-preview"><div class="widgettop"><span>J.A.R.V.I.S. / DISCIPLINE</span><span id="widgetDay"></span></div><div class="widgetbody"><div class="miniRing" id="miniRing"><span id="miniPct">0%</span></div><div class="widgetlines"><div id="widgetHabits">0 habits completed today</div><div id="widgetTasks">0 tasks completed</div><div style="color:#67d5ff">CONSISTENCY IS THE ADVANTAGE</div></div></div></div><p class="hint">Preview only. This is not yet a live iPad Home Screen widget.</p></div>
 </div></section>
 <section id="habits" class="view" hidden><div class="card"><h2>HABIT TRACKER / WEEKLY LOG</h2><div id="habitGrid"></div><div class="row"><input id="habitInput" placeholder="Add a habit" maxlength="60"><button class="btn primary" id="addHabit">ADD HABIT</button></div></div></section>
+<section id="weeklyPerformance" class="view" hidden><div class="card wide">
+<h2>03 / WEEKLY PERFORMANCE</h2>
+<div class="performance-top">
+  <div><div class="performance-score" id="weekScore">0%</div><div class="muted">THIS WEEK'S HABIT COMPLETION</div></div>
+  <div class="performance-meta"><div>BEST DAY <b id="bestDay">—</b></div><div>CONSISTENCY STREAK <b id="streak">0 days</b></div><div>LAST WEEK <b id="lastWeek">—</b></div></div>
+</div>
+<div class="week-chart" id="weekChart" aria-label="Daily habit completion Monday to Sunday"></div>
+<div class="muted" id="weekCaption">Daily completion is calculated from your active habits.</div>
+</div></div></section>
 <section id="tasks" class="view" hidden><div class="card"><h2>DAILY CHECKLIST</h2><div id="taskList" class="list"></div><div class="row"><input id="taskInput" placeholder="Add a task" maxlength="100"><button class="btn primary" id="addTask">ADD TASK</button></div></div></section>
 <section id="records" class="view" hidden><div class="card"><h2>PERSONAL RECORDS</h2><div class="records">
 <label class="record"><small>BEST RUN DISTANCE</small><strong id="r0">—</strong><input id="i0" placeholder="km"></label>
@@ -56,46 +88,72 @@ button{font:inherit}.nav button,.btn{border:1px solid #267fb0;background:#08263d
 <label class="record"><small>STRENGTH RECORD</small><strong id="r2">—</strong><input id="i2" placeholder="e.g. Squat 80 kg"></label>
 <label class="record"><small>MILESTONE</small><strong id="r3">—</strong><input id="i3" placeholder="e.g. 30 workouts"></label>
 </div><div class="row"><button class="btn primary" id="saveRecords">SAVE RECORDS</button><button class="btn" id="exportBackup">EXPORT BACKUP</button><button class="btn" id="importBackup">IMPORT BACKUP</button><input id="backupFile" type="file" accept="application/json" hidden></div><p class="hint" id="backupStatus" aria-live="polite"></p></div></section>
-<section id="widget" class="view" hidden><div class="card"><h2>WIDGY / COMPACT HOME SCREEN DESIGN</h2><div class="widget-preview"><div class="widgettop"><span>J.A.R.V.I.S. / DISCIPLINE</span><span id="widgetDay2"></span></div><div class="widgetbody"><div class="miniRing" id="miniRing2"><span id="miniPct2">0%</span></div><div class="widgetlines"><div id="widgetHabits2"></div><div id="widgetTasks2"></div><div style="color:#67d5ff">SYSTEMS NOMINAL</div></div></div></div><p class="hint">Export a JSON snapshot for future Widgy integration. This is a data export, not a live Widgy connection.</p><div class="row"><button class="btn primary" id="widgetExport">EXPORT WIDGET DATA</button><span class="muted" id="widgetExportStatus" aria-live="polite"></span></div></div></section>
-<div class="foot">V0.8.1 • MOBILE-FRIENDLY NAVIGATION • LOCAL DATA • BACKUP / RESTORE</div>
-<p class="hint" id="saveState" aria-live="polite">Local storage active</p>
+<section id="widget" class="view" hidden><div class="card"><h2>JARVIS CONTROL CENTRE / WIDGET</h2><div class="widget-preview"><div class="widgettop"><span>J.A.R.V.I.S. / DISCIPLINE</span><span id="widgetDay2"></span></div><div class="widgetbody"><div class="miniRing" id="miniRing2"><span id="miniPct2">0%</span></div><div class="widgetlines"><div id="widgetHabits2"></div><div id="widgetTasks2"></div><div style="color:#67d5ff">SYSTEMS NOMINAL</div></div></div></div><p class="hint">Export a JSON snapshot for future Widgy integration. This is a data export, not a live Widgy connection.</p><div class="row"><button class="btn primary" id="widgetExport">EXPORT WIDGET DATA</button><span class="muted" id="widgetExportStatus" aria-live="polite"></span></div></div></section>
+<div class="foot">V0.9.1 • DEDICATED WEEKLY PERFORMANCE • CONTROL CENTRE • JARVIS CORE API</div>
+<p class="hint" id="saveState" aria-live="polite">Connecting to JARVIS Core…</p>
 </main>
 <script>
 (() => {
 'use strict';
-const STORAGE_KEY='jarvisDiscipline08';
-const OLD_KEYS=['jarvisDiscipline06'];
+// JARVIS Core is the single source of truth. No browser-local database is used.
+const JARVIS_API_BASE = 'http://jarvis-nuc.local:8000/api/v1';
+const API_STATE_URL = JARVIS_API_BASE + '/discipline/state';
 const today=new Date(); today.setHours(0,0,0,0);
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const plus=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x;};
 const monday=plus(today,-((today.getDay()+6)%7));
 const dayLabels=['M','T','W','T','F','S','S'];
-const seed=()=>({habits:['Read','Exercise','Drink enough water','Study','Tidy room','Sleep on time'].map((name,i)=>({id:'h'+(i+1),name,done:{}})),tasks:['Make my bed','Complete schoolwork','Drink water','Spend time outside','Prepare for tomorrow'].map((name,i)=>({id:'t'+(i+1),name})),taskDone:{},records:['','','','']});
+const seed=()=>({habits:[],tasks:[],taskDone:{},records:['','','','']});
 const $=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function migrate(raw){
-  const d=raw||seed();
+function migrate(d){
+  d=d||seed();
   d.habits=(d.habits||[]).map((h,i)=>({id:String(h.id??('h'+(i+1))),name:String(h.name||'Habit'),done:h.done||{}}));
   d.tasks=(d.tasks||[]).map((t,i)=>typeof t==='string'?({id:'t'+(i+1),name:t}):({id:String(t.id??('t'+(i+1))),name:String(t.name||'Task')}));
   d.taskDone=d.taskDone||{}; d.records=Array.isArray(d.records)?d.records:['','','',''];
   return d;
 }
-function load(){
+let data=seed();
+let coreConnected=false;
+async function connectCore(){
   try{
-    const current=localStorage.getItem(STORAGE_KEY);
-    if(current) return migrate(JSON.parse(current));
-    for(const k of OLD_KEYS){const old=localStorage.getItem(k);if(old){const migrated=migrate(JSON.parse(old));localStorage.setItem(STORAGE_KEY,JSON.stringify(migrated));return migrated;}}
-  }catch(e){console.warn('Storage unavailable or data could not be read',e);}
-  return seed();
+    const response=await fetch(API_STATE_URL,{headers:{'Accept':'application/json'}});
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    const payload=await response.json();
+    data=migrate(payload.data||payload);
+    coreConnected=true;
+    $('connectionStatus').textContent='● CORE CONNECTED';
+    $('saveState').textContent='Connected to JARVIS Core. Central database active.';
+    render();
+  }catch(error){
+    coreConnected=false;
+    $('connectionStatus').textContent='● CORE OFFLINE';
+    $('saveState').textContent='JARVIS Core is not reachable. Your data is not being saved on this device. Start/configure the NUC API to use Discipline.';
+    console.warn('JARVIS Core connection failed:',error);
+    render();
+  }
 }
-let data=load();
-function persist(){const status=$('saveState');try{localStorage.setItem(STORAGE_KEY,JSON.stringify(data));if(status)status.textContent='Saved on this device';return true;}catch(e){if(status)status.textContent='Storage unavailable — export a backup';console.error('JARVIS save failed',e);return false;}}
+async function persist(){
+  if(!coreConnected){$('saveState').textContent='Not saved: JARVIS Core is offline. No local copy is created.';return false;}
+  try{
+    const response=await fetch(API_STATE_URL,{method:'PUT',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({data})});
+    if(!response.ok) throw new Error('HTTP '+response.status);
+    $('saveState').textContent='Saved to the central JARVIS database.';
+    return true;
+  }catch(error){
+    coreConnected=false;
+    $('connectionStatus').textContent='● CORE CONNECTION LOST';
+    $('saveState').textContent='Connection lost. Changes are currently only in memory; reconnect before leaving this page.';
+    console.error('JARVIS Core save failed:',error);
+    return false;
+  }
+}
 function downloadJSON(obj,filename){
   const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
 }
 function setPage(name){
-  const allowed=['overview','habits','tasks','records','widget'];if(!allowed.includes(name))return;
+  const allowed=['overview','habits','weeklyPerformance','tasks','records','widget'];if(!allowed.includes(name))return;
   allowed.forEach(id=>{$(id).hidden=id!==name;});
   document.querySelectorAll('[data-view]').forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
   window.scrollTo({top:0,behavior:'instant'});
@@ -112,6 +170,29 @@ function render(){
   const completedToday=data.habits.filter(h=>!!h.done[todayKey]).length;
   const completedTasks=data.tasks.filter(t=>!!data.taskDone[todayKey+'_'+t.id]).length;
   const pct=weeklyTotal?Math.round(weeklyDone/weeklyTotal*100):0;
+  // Daily completion, best day, previous week comparison and an 80% consistency streak.
+  const dailyRates=Array.from({length:7},(_,i)=>{
+    const date=plus(monday,i),dateKey=key(date);
+    const count=data.habits.filter(h=>!!h.done[dateKey]).length;
+    return {date,label:dayLabels[i],count,pct:data.habits.length?Math.round(count/data.habits.length*100):0};
+  });
+  const best=dailyRates.reduce((a,b)=>b.pct>a.pct?b:a,{pct:-1});
+  $('weekScore').textContent=pct+'%';
+  $('bestDay').textContent=data.habits.length?`${best.date.toLocaleDateString(undefined,{weekday:'short'})} · ${best.pct}%`:'—';
+  let streak=0, cursor=new Date(today);
+  while(data.habits.length){
+    const count=data.habits.filter(h=>!!h.done[key(cursor)]).length;
+    if(Math.round(count/data.habits.length*100)<80)break;
+    streak++;cursor=plus(cursor,-1);
+  }
+  $('streak').textContent=streak+' days';
+  const lastMonday=plus(monday,-7),lastDates=Array.from({length:7},(_,i)=>key(plus(lastMonday,i)));
+  const lastDone=data.habits.reduce((sum,h)=>sum+lastDates.filter(k=>!!h.done[k]).length,0);
+  const lastTotal=data.habits.length*7;
+  const lastPct=lastTotal?Math.round(lastDone/lastTotal*100):0;
+  $('lastWeek').textContent=lastTotal?lastPct+'%':'No data';
+  $('weekCaption').textContent=data.habits.length?'A day counts towards your streak when at least 80% of active habits are completed.':'Add habits to start measuring weekly performance.';
+  $('weekChart').innerHTML=dailyRates.map(d=>`<div class="weekday"><div class="weekbar-track"><div class="weekbar" style="height:${d.pct}%"></div></div><b>${d.pct}%</b><small>${d.label}</small></div>`).join('');
   $('pct').textContent=pct+'%';$('ring').style.setProperty('--pct',pct+'%');
   $('done').textContent=`${weeklyDone} / ${weeklyTotal}`;$('tasksDone').textContent=`${completedTasks} / ${data.tasks.length}`;$('habitTotal').textContent=data.habits.length;
   $('focusList').innerHTML=data.tasks.slice(0,4).map(t=>`<div>${data.taskDone[todayKey+'_'+t.id]?'✓':'○'} ${escapeHTML(t.name)}</div>`).join('')||'<span class="muted">No tasks yet.</span>';
@@ -133,14 +214,13 @@ $('habitInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefa
 $('addTask').addEventListener('click',()=>{const input=$('taskInput'),v=input.value.trim();if(!v)return;data.tasks.push({id:'t'+Date.now(),name:v});input.value='';persist();render();});
 $('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('addTask').click();}});
 $('saveRecords').addEventListener('click',()=>{data.records=[0,1,2,3].map(i=>$('i'+i).value.trim());persist();render();$('backupStatus').textContent='Records saved.';});
-$('exportBackup').addEventListener('click',()=>downloadJSON({format:'jarvis-discipline-backup',version:8,data},'JARVIS-Discipline-Backup.json'));
+$('exportBackup').addEventListener('click',()=>downloadJSON({format:'jarvis-discipline-backup',version:9,data},'JARVIS-Discipline-Backup.json'));
 $('importBackup').addEventListener('click',()=>$('backupFile').click());
-$('backupFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());const candidate=parsed.data||parsed;if(!Array.isArray(candidate.habits)||!Array.isArray(candidate.tasks))throw new Error('Invalid backup');data=migrate(candidate);persist();render();$('backupStatus').textContent='Backup restored successfully.';}catch(err){$('backupStatus').textContent='That file is not a valid JARVIS backup.';}e.target.value='';});
-$('widgetExport').addEventListener('click',()=>{const todayKey=key(today),completed=data.habits.filter(h=>h.done[todayKey]).length,tasksDone=data.tasks.filter(t=>data.taskDone[todayKey+'_'+t.id]).length;downloadJSON({app:'J.A.R.V.I.S. Discipline',version:'0.8',date:todayKey,habitsCompleted:completed,habitTotal:data.habits.length,tasksCompleted:tasksDone,taskTotal:data.tasks.length,completionRate:data.habits.length?Math.round(completed/data.habits.length*100):0,habits:data.habits.map(h=>({name:h.name,completed:!!h.done[todayKey]}))},'JARVIS-Widget-Feed.json');$('widgetExportStatus').textContent='Widget snapshot exported.';});
+$('backupFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());const candidate=parsed.data||parsed;if(!Array.isArray(candidate.habits)||!Array.isArray(candidate.tasks))throw new Error('Invalid backup');data=migrate(candidate);render();persist();$('backupStatus').textContent='Backup loaded into this session. It will be stored centrally only when JARVIS Core is connected.';}catch(err){$('backupStatus').textContent='That file is not a valid JARVIS backup.';}e.target.value='';});
+$('widgetExport').addEventListener('click',()=>{const todayKey=key(today),completed=data.habits.filter(h=>h.done[todayKey]).length,tasksDone=data.tasks.filter(t=>data.taskDone[todayKey+'_'+t.id]).length;downloadJSON({app:'J.A.R.V.I.S. Discipline',version:'0.9',date:todayKey,habitsCompleted:completed,habitTotal:data.habits.length,tasksCompleted:tasksDone,taskTotal:data.tasks.length,completionRate:data.habits.length?Math.round(completed/data.habits.length*100):0,habits:data.habits.map(h=>({name:h.name,completed:!!h.done[todayKey]}))},'JARVIS-Widget-Feed.json');$('widgetExportStatus').textContent='Widget snapshot exported.';});
 $('date').textContent=today.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-$('saveState').textContent='Local storage active';
-window.addEventListener('storage',e=>{if(e.key===STORAGE_KEY){data=load();render();}});
-render();setPage('overview');
+setPage('overview');
+connectCore();
 })();
 </script>
 </body></html>
